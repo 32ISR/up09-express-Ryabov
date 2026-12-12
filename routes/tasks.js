@@ -29,6 +29,15 @@ router.post("/", (req, res) => {
 })
 
 router.delete("/:id", (req, res) => {
+    const { id } = req.params
+
+    const task = tasks.find(el => el.id == id)
+    
+    if (!task) return res.status(404).json({error: "Задача не найдена"})
+
+    tasks.filter(el => el.id !== id)
+
+    res.status(204).end()
 
 })
 
