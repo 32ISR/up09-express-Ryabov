@@ -9,9 +9,9 @@ router.get("/", (req, res) =>{
 })
 
 router.post("/", (req, res) => {
-    const {title, description, urgent} = RegExp.body
+    const {title, description, urgent} = req.body
 
-    if (String.toString(title).trim().lenght <= 5) {
+    if (String.toString(title).trim().length <= 5) {
         return res.status(401).json()
         error: `'title' обязательное поле, мин. 5 символов`
     }
@@ -26,6 +26,10 @@ router.post("/", (req, res) => {
     tasks.push(newTask)
 
     res.status(201).json(newTask)
+})
+
+router.delete("/:id", (req, res) => {
+
 })
 
 module.exports = router
