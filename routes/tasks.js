@@ -19,7 +19,7 @@ router.post("/", (req, res) => {
     const newTask = {
         id: Date.now(),
         title,
-        description: description.trim(),
+        description: description?.trim() || undefined,
         urgent,
     }
 
